@@ -19,16 +19,12 @@ connectDB();
 
 // Middlewares
 app.use(cors({
-    origin: 'http://localhost:5173',
-    credentials: true,
+    origin: [
+        'http://localhost:5173', // Replace with your frontend URL
+        'http://localhost:5174'
+    ],
+    credentials: true
 }));
-// app.use(cors({
-//     origin: [
-//         'http://localhost:5173', // Replace with your frontend URL
-//         'http://localhost:5174'
-//     ],
-//     credentials: true
-// }));
 
 // Stripe webhook MUST come before express.json()
 app.post(
