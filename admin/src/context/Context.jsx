@@ -1,6 +1,5 @@
 import { useState, useEffect, createContext, useMemo } from "react";
 import { toast } from "react-toastify";
-import Loader from "./../components/Loader";
 import axiosInstance from "../utils/axiosInstance.js";
 import { useNavigate } from "react-router-dom";
 

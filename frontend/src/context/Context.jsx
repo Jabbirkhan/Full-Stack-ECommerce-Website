@@ -2,13 +2,12 @@ import { createContext, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from 'react-toastify';
 import axiosInstance from "./../utils/axiosInstance.js";
-import Loader from "../components/Loader.jsx";
 
 export const Context = createContext();
 
 const ContextProvider = (props) => {
 
-    const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8003'; // Default to localhost if not set
     const navigate = useNavigate();
     const currency = '$';
     const deliverFee = 10;

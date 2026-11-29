@@ -52,9 +52,9 @@ const Cart = () => {
       {cartData.map((item, index) => {
         const productData = products.find((product) => product._id === item._id);
 
-        if(!productData){
-          return navigate('/products');
-        }
+        // if(!productData){
+        //   return navigate('/products');
+        // }
 
         return (
           <div key={index} className='flex flex-col sm:flex-row items-center border-b border-gray-300 pb-3 mb-5 px-4'>

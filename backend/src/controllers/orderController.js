@@ -1,10 +1,10 @@
 import { Order } from "../models/orderModel.js";
 import { Product } from "../models/productModel.js";
 import { User } from "../models/userModel.js";
-// 1. Import the Stripe library
+// Import the Stripe library
 import Stripe from "stripe";
 
-// 2. stripe initialization
+// Stripe initialization
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"; // Replace with your frontend URL
@@ -279,7 +279,6 @@ const stripeWebhook = async (req, res) => {
     }
 };
 
-// 7. Verify the payment
 const verifyStripeOrder = async (req, res) => {
     try {
         const { orderId } = req.query;
@@ -310,7 +309,7 @@ const verifyStripeOrder = async (req, res) => {
         return res.status(200).json({
             success: true,
             payment: true,
-            message: "Payment successful and order placed",
+            message: "Order is placed",
         });
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
