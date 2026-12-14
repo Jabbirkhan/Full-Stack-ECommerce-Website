@@ -20,8 +20,8 @@ connectDB();
 // Middlewares
 app.use(cors({
     origin: [
-        'http://localhost:5173', // Replace with your frontend URL
-        'http://localhost:5174'
+        process.env.FRONTEND_URL || 'http://localhost:5173', // Replace with your frontend URL
+        process.env.ADMIN_URL || 'http://localhost:5174' // Replace with your second frontend URL
     ],
     credentials: true
 }));
