@@ -79,9 +79,10 @@ const userLogin = async (req, res) => {
 
         const options = {
             httpOnly: true,
-            // secure: true, // for production
-            secure: false,
-            sameSite: "lax",
+            secure: true, // for production
+            // secure: false,
+            // sameSite: "lax",
+            sameSite: "none", // for production
             maxAge: 24 * 60 * 60 * 1000, // expires after 1 day
         }
 
@@ -137,8 +138,10 @@ const handleGoogleCallback = async (req, res) => {
 
         const options = {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            // secure: false,
+            secure: true, // for production
+            // sameSite: "lax",
+            sameSite: "none", // for production
             maxAge: 24 * 60 * 60 * 1000,
         }
 
@@ -193,8 +196,8 @@ const handleGithubCallback = async (req, res) => {
 
         const options = {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true, // for production
+            sameSite: "none", // for production
             maxAge: 24 * 60 * 60 * 1000,
         }
 
@@ -230,8 +233,8 @@ const logoutUser = async (req, res) => {
     try {
         res.clearCookie("eCommerceUserToken", {
             httpOnly: true,
-            secure: false,
-            sameSite:"lax",
+            secure: true,
+            sameSite:"none",
         });
         return res.status(200).json({success:true, message:"User logout successfully"});
     } catch (error) {

@@ -1,4 +1,4 @@
-import Router from "express";
+import { Router } from "express";
 import { handleGithubCallback, handleGoogleCallback, logoutUser, resetPassword, sendContactMessage, sendResetPasswordOtp, sendVerifyEmailOtp, userLogin, userProfile, userRegister, verifyEmailOtp, verifyResetPasswordOtp, verifyUser } from "../controllers/userController.js";
 import userAuth from "../middlewares/userAuth.js";
 import passport from 'passport';
