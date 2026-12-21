@@ -8,7 +8,7 @@ import userRouter from './src/routes/userRoute.js';
 import adminRouter from './src/routes/adminRoute.js';
 import passport from 'passport';
 import './src/config/passport.js';
-import rateLimiter from './src/middlewares/rateLimiter.js';
+// import rateLimiter from './src/middlewares/rateLimiter.js';
 import { stripeWebhook } from './src/controllers/orderController.js';
 
 // App Config
