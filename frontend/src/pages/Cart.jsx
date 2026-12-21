@@ -61,10 +61,10 @@ const Cart = () => {
 
             <div className='flex flex-row gap-2 flex-1'>
               <div className='w-auto justify-start'>
-                <img src={productData.images?.[0]} className='w-20 h-20 object-cover' alt="product-image" />
+                <img src={productData?.images?.[0]} className='w-20 h-20 object-cover' alt="product-image" />
               </div>
               <div className='flex flex-col justify-start gap-1'>
-                <p className='text-sm font-[500] sm:font-[600]'>{productData.name}</p>
+                <p className='text-sm font-[500] sm:font-[600]'>{productData?.name}</p>
                 <div className='flex sm:flex-col items-start gap-3'>
                   <p className='text-sm text-gray-500'>${productData.price}.00</p>
                   <span className='px-2 py-2 bg-gray-300 text-white w-8 h-8 cursor-pointer flex items-center justify-center'>{item.size}</span>
