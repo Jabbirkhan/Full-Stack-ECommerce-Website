@@ -32,7 +32,7 @@ const Verify = () => {
 
       const response = await axiosInstance.post(`/api/v1/user/verifystripeorder?orderId=${orderId}`);
       if (response.data.payment) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Payment Verified");
         getUserCart();
         navigate('/orders');
       } else {
