@@ -52,7 +52,7 @@ const Orders = () => {
               >
                 <img
                   className='w-16 sm:w-20 rounded-md border'
-                  src={item.images?.[0]}
+                  src={item?.images?.[0]}
                   alt={item.name}
                 />
 
