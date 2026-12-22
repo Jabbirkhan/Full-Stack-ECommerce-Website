@@ -11,11 +11,19 @@ const Orders = () => {
 
   if (orders.length === 0) {
     return (
-        <div className="max-w-6xl w-full mx-auto px-4 py-10">
-            <p className="text-gray-600 text-center">
-                You have no orders yet.
-            </p>
+        <div className='w-full h-screen flex justify-center items-center bg-blue-50'>
+        <div className='flex flex-col bg-white p-8 rounded-xl shadow-md border border-slate-200'>
+          <h2 className='mb-5 text-slate-800 text-center font-semibold'>
+            No orders exist yet
+          </h2>
+          <Link
+            to='/products'
+            className='px-4 py-2 bg-blue-500 text-white text-center rounded-md hover:bg-blue-600 transition-all duration-200'
+          >
+            View Products
+          </Link>
         </div>
+      </div>
     );
 }
 
