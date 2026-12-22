@@ -284,10 +284,15 @@ const verifyStripeOrder = async (req, res) => {
         const { orderId } = req.query;
         const userId = req.user._id;
 
+        console.log("Order ID from query:", orderId); // Debugging line to check the orderId
+
         const order = await Order.findOne({
             _id: orderId,
             userId,
         });
+
+        console.log('Order found:', order); // Debugging line to check if the order is found
+
         if (!order) {
             return res
                 .status(404)
