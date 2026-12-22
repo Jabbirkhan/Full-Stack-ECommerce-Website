@@ -218,64 +218,98 @@ const handlePaymentIntent = async (paymentIntentId, payment) => {
     const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
 
     const { orderId, userId } = paymentIntent.metadata;
+
     if (!orderId || !userId) {
         throw new Error("Payment metadata is missing");
     }
+
     const order = await Order.findOne({
         _id: orderId,
         userId,
     });
+
     if (!order) {
         throw new Error("Order not found");
     }
-    // Never mark an order paid unless Stripe confirms it.
-    if (payment && paymentIntent.status !== "succeeded") {
-        throw new Error("Payment is not successful");
+
+    if (payment) {
+        if (paymentIntent.status !== "succeeded") {
+            throw new Error("Payment is not successful");
+        }
+
+        if (
+            paymentIntent.currency !== currency.toLowerCase() ||
+            paymentIntent.amount_received !== Math.round(order.amount * 100)
+        ) {
+            throw new Error("Payment amount or currency mismatch");
+        }
+
+        // Already paid: safely ignore duplicate success events.
+        if (order.payment) {
+            return;
+        }
+
+        order.payment = true;
+        await order.save();
+
+        console.log("Order payment successfully updated:", order._id);
+    } else {
+        // Never downgrade a successfully paid order.
+        if (order.payment) {
+            return;
+        }
+
+        order.payment = false;
+        await order.save();
+
+        console.log("Order payment failed:", order._id);
     }
-    if (
-        payment &&
-        (paymentIntent.currency !== currency ||
-            paymentIntent.amount_received !== Math.round(order.amount * 100))
-    ) {
-        throw new Error("Payment amount or currency mismatch");
-    }
-    // Never downgrade a paid order.
-    if (order.payment) {
-        throw new Error("Order is already marked as paid");
-    }
-    order.payment = payment;
-    await order.save();
 };
 
 const stripeWebhook = async (req, res) => {
-    const signature = req.headers["stripe-signature"]; // we get the signature when stripe send post request
+    const signature = req.headers["stripe-signature"];
 
     let event;
+
     try {
         event = stripe.webhooks.constructEvent(
             req.body,
             signature,
-            process.env.STRIPE_WEBHOOK_SECRET,
+            process.env.STRIPE_WEBHOOK_SECRET
         );
     } catch (error) {
+        console.error("Stripe webhook signature error:", error.message);
         return res.status(400).send("Invalid webhook signature");
     }
+
+    console.log("Stripe webhook received:", event.type);
+    console.log("Stripe event ID:", event.id);
+
     try {
         switch (event.type) {
             case "payment_intent.succeeded":
                 await handlePaymentIntent(event.data.object.id, true);
                 break;
+
             case "payment_intent.payment_failed":
             case "payment_intent.canceled":
                 await handlePaymentIntent(event.data.object.id, false);
                 break;
+
             default:
+                console.log("Unhandled Stripe event:", event.type);
                 break;
         }
+
         return res.status(200).json({ received: true });
+
     } catch (error) {
-        // Stripe can retry events after a server error.
-        return res.status(500).json({ received: false });
+        console.error("Stripe webhook processing error:", error);
+
+        return res.status(500).json({
+            received: false,
+            message: error.message,
+        });
     }
 };
 
