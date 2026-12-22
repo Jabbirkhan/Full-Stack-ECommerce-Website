@@ -58,6 +58,12 @@ const Orders = () => {
                   {order.paymentMethod}
                 </span>
               </p>
+              <p>
+                Payment Status:{' '}
+                <span className='text-slate-500 capitalize'>
+                  {order.payment ? 'Paid' : 'Pending'}
+                </span>
+              </p>
             </div>
 
             <div className='flex items-center gap-2'>
