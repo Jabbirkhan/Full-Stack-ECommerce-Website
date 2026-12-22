@@ -10,21 +10,21 @@ const Cart = () => {
 
   const { products, cartItems, updateQuantity, navigate, cartData, setCartData } = useContext(Context);
 
-  useEffect(() => {
-    const tempData = [];
-    for (const itemId in cartItems) {
-      for (const size in cartItems[itemId]) {
-        if (cartItems[itemId][size] > 0) {
-          tempData.push({
-            _id: itemId,
-            size: size,
-            quantity: cartItems[itemId][size],
-          });
-        }
-      }
-    }
-    setCartData(tempData);
-  }, [cartItems, products, cartData]);
+  // useEffect(() => {
+  //   const tempData = [];
+  //   for (const itemId in cartItems) {
+  //     for (const size in cartItems[itemId]) {
+  //       if (cartItems[itemId][size] > 0) {
+  //         tempData.push({
+  //           _id: itemId,
+  //           size: size,
+  //           quantity: cartItems[itemId][size],
+  //         });
+  //       }
+  //     }
+  //   }
+  //   setCartData(tempData);
+  // }, [cartItems, products, cartData]);
 
   if (cartData.length === 0) {
     return (
@@ -58,23 +58,6 @@ const Cart = () => {
 
         {cartData.map((item, index) => {
           const productData = products.find((product) => String(product._id) === String(item._id));
-
-          if (!productData) {
-            return (
-              <div key={item._id + item.size}>
-                <p className="text-red-500">
-                  Product information is currently unavailable.
-                </p>
-
-                <button
-                  onClick={() => updateQuantity(item._id, item.size, 0)}
-                  className="text-red-500 underline"
-                >
-                  Remove from cart
-                </button>
-              </div>
-            );
-          }
 
           return (
             <div key={index} className='flex flex-col sm:flex-row items-center border-b border-gray-300 pb-3 mb-5 px-4'>

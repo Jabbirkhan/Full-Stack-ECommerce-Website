@@ -79,6 +79,7 @@ const ContextProvider = (props) => {
             const response = await axiosInstance.get(`/api/v1/user/cart`);
             if (response.data.success) {
                 setCartItems(response.data.cartData);
+                setCartData(response.data.cartData);
             }
         } catch (error) {
             toast.error(error.response?.data?.message);
