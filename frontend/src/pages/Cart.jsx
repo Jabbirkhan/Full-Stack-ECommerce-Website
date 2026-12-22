@@ -24,7 +24,7 @@ const Cart = () => {
       }
     }
     setCartData(tempData);
-  }, [cartItems, products]);
+  }, [cartItems, products, cartData]);
 
   if (cartData.length === 0) {
     return (
@@ -57,11 +57,7 @@ const Cart = () => {
         </div>
 
         {cartData.map((item, index) => {
-          const productData = products.find((product) => product._id === item._id);
-
-          // if(!productData){
-          //   return navigate('/products');
-          // }
+          const productData = products.find((product) => String(product._id) === String(item._id));
 
           return (
             <div key={index} className='flex flex-col sm:flex-row items-center border-b border-gray-300 pb-3 mb-5 px-4'>
