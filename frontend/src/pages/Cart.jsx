@@ -90,8 +90,8 @@ const Cart = () => {
               </div>
 
               <div className='flex flex-1 gap-28 mt-3 items-center'>
-                <div className='flex justify-start flex-1'><input type="number" onChange={(e) => { item.quantity === '' || item.quantity === 0 ? null : updateQuantity(productData._id, item.size, Number(e.target.value)) }} min={1} defaultValue={item.quantity} className='border border-black text-black w-10' /></div>
-                <div className='flex justify-end flex-1'><FontAwesomeIcon onClick={() => updateQuantity(productData._id, item.size, 0)} icon={faTrash} className='text-xl hover:text-red-500 cursor-pointer' /></div>
+                <div className='flex justify-start flex-1'><input type="number" onChange={(e) => { item.quantity === '' || item.quantity === 0 ? null : updateQuantity(item._id, item.size, Number(e.target.value)) }} min={1} defaultValue={item.quantity} className='border border-black text-black w-10' /></div>
+                <div className='flex justify-end flex-1'><FontAwesomeIcon onClick={() => updateQuantity(item._id, item.size, 0)} icon={faTrash} className='text-xl hover:text-red-500 cursor-pointer' /></div>
               </div>
 
             </div>
