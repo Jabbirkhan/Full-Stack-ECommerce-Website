@@ -16,7 +16,6 @@ const ContextProvider = (props) => {
     const [searchInput, setSearchInput] = useState('');
 
     const [cartItems, setCartItems] = useState({});
-    const [cartData, setCartData] = useState([]);
     const [products, setProducts] = useState([]);
     const [orders, setOrders] = useState([]);
     const [authState, setAuthState] = useState('checking');
@@ -79,7 +78,6 @@ const ContextProvider = (props) => {
             const response = await axiosInstance.get(`/api/v1/user/cart`);
             if (response.data.success) {
                 setCartItems(response.data.cartData);
-                setCartData(response.data.cartData);
             }
         } catch (error) {
             toast.error(error.response?.data?.message);
@@ -201,12 +199,11 @@ const ContextProvider = (props) => {
         searchInput, setSearchInput,
         addToCart, getCartCount, updateQuantity, getCartAmount,
         cartItems, setCartItems,
-        cartData, setCartData,
         products, setProducts,
         authState, setAuthState,
         orders, getUserOrders,
         userProfile, fetchUserProfile, getUserCart
-    }),[authState, products, orders, cartItems, cartData, userProfile]);
+    }),[authState, products, orders, cartItems, userProfile]);
 
     return (
         <>

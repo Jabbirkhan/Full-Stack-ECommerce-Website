@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 
 const Cart = () => {
 
-  const { products, cartItems, updateQuantity, navigate, cartData, setCartData } = useContext(Context);
+  const { products, cartItems, updateQuantity, navigate } = useContext(Context);
 
   // useEffect(() => {
   //   const tempData = [];
@@ -24,7 +24,21 @@ const Cart = () => {
   //     }
   //   }
   //   setCartData(tempData);
-  // }, [cartItems, products, cartData]);
+  // }, [cartItems, products]);
+
+  const cartData = [];
+
+  for (const itemId in cartItems) {
+    for (const size in cartItems[itemId]) {
+      if (cartItems[itemId][size] > 0) {
+        cartData.push({
+          _id: itemId,
+          size,
+          quantity: cartItems[itemId][size],
+        });
+      }
+    }
+  }
 
   if (cartData.length === 0) {
     return (
