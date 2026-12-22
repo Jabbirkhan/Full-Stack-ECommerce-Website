@@ -252,7 +252,6 @@ const handlePaymentIntent = async (paymentIntentId, payment) => {
         order.payment = true;
         await order.save();
 
-        console.log("Order payment successfully updated:", order._id);
     } else {
         // Never downgrade a successfully paid order.
         if (order.payment) {
@@ -262,7 +261,6 @@ const handlePaymentIntent = async (paymentIntentId, payment) => {
         order.payment = false;
         await order.save();
 
-        console.log("Order payment failed:", order._id);
     }
 };
 
@@ -278,12 +276,8 @@ const stripeWebhook = async (req, res) => {
             process.env.STRIPE_WEBHOOK_SECRET
         );
     } catch (error) {
-        console.error("Stripe webhook signature error:", error.message);
         return res.status(400).send("Invalid webhook signature");
     }
-
-    console.log("Stripe webhook received:", event.type);
-    console.log("Stripe event ID:", event.id);
 
     try {
         switch (event.type) {
@@ -297,15 +291,12 @@ const stripeWebhook = async (req, res) => {
                 break;
 
             default:
-                console.log("Unhandled Stripe event:", event.type);
                 break;
         }
 
         return res.status(200).json({ received: true });
 
     } catch (error) {
-        console.error("Stripe webhook processing error:", error);
-
         return res.status(500).json({
             received: false,
             message: error.message,

@@ -73,7 +73,7 @@ const Cart = () => {
                 <div className='flex flex-col justify-start gap-1'>
                   <p className='text-sm font-[500] sm:font-[600]'>{productData?.name}</p>
                   <div className='flex sm:flex-col items-start gap-3'>
-                    <p className='text-sm text-gray-500'>${productData.price}.00</p>
+                    <p className='text-sm text-gray-500'>${productData?.price}.00</p>
                     <span className='px-2 py-2 bg-gray-300 text-white w-8 h-8 cursor-pointer flex items-center justify-center'>{item.size}</span>
                   </div>
                 </div>
