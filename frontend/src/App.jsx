@@ -24,7 +24,8 @@ const Contact = lazy(() => import('./pages/contact'));
 const PrivacyPolicy = lazy(() => import('./pages/privacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/termsOfService'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-
+const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'));
+const PaymentFailed = lazy(() => import('./pages/PaymentFailed'));
 
 const App = () => {
 
@@ -61,6 +62,8 @@ const App = () => {
             <Route path='/verify' element={<Verify />} />
             <Route path='/privacy-policy' element={<PrivacyPolicy />} />
             <Route path='/terms-of-service' element={<TermsOfService />} />
+            <Route path='/payment-success' element={<PaymentSuccess />} />
+            <Route path='/payment-failed' element={<PaymentFailed />} />
             <Route path='*' element={<NotFound />} />
           </Routes>
         </Suspense>

@@ -9,6 +9,16 @@ const Orders = () => {
     await getUserOrders();
   }
 
+  if (orders.length === 0) {
+    return (
+        <div className="max-w-6xl w-full mx-auto px-4 py-10">
+            <p className="text-gray-600 text-center">
+                You have no orders yet.
+            </p>
+        </div>
+    );
+}
+
   useEffect(() => {
     getUserOrders();
   }, []);

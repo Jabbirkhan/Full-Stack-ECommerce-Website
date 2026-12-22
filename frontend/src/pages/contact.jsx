@@ -55,41 +55,45 @@ const Contact = () => {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-900 mb-20">
-        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-indigo-600/20 blur-3xl" />
+      <section className="relative overflow-hidden bg-blue-50 mb-20">
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-300/30 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-indigo-300/30 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300">
-            <FiMessageCircle className="text-blue-400" />
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-blue-600">
+            <FiMessageCircle className="text-blue-600" />
             We're here to help
           </div>
 
           <div className="grid gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
             <div>
-              <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
                 Let's talk about
-                <span className="block text-blue-400">your next order.</span>
+                <span className="block text-blue-600">your next order.</span>
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
                 Have a question about a product, your order, or a return?
                 Our friendly support team is ready to help you find the
                 answers you need.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-              <div className="flex items-center gap-3 text-sm text-slate-400">
-                <FiClock className="text-blue-400" />
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-3 text-sm text-slate-500">
+                <FiClock className="text-blue-600" />
                 Customer support hours
               </div>
-              <p className="mt-4 text-lg font-semibold text-white">
+
+              <p className="mt-4 text-lg font-semibold text-slate-900">
                 Monday – Saturday
               </p>
-              <p className="mt-1 text-sm text-slate-400">
+
+              <p className="mt-1 text-sm text-slate-600">
                 9:00 AM – 6:00 PM
               </p>
-              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-slate-400">
+
+              <p className="mt-4 border-t border-slate-200 pt-4 text-sm leading-6 text-slate-500">
                 We usually respond within one business day.
               </p>
             </div>
@@ -313,18 +317,24 @@ const Contact = () => {
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-2xl bg-slate-900 p-6 text-white sm:p-8">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/20 text-xl text-blue-400">
+          {/* Privacy */}
+          <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm sm:p-8">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/10 text-xl text-blue-600">
               <FiShield />
             </div>
-            <h2 className="mt-5 text-xl font-bold">Your information is safe</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-400">
+
+            <h2 className="mt-5 text-xl font-bold text-slate-900">
+              Your information is safe
+            </h2>
+
+            <p className="mt-3 text-sm leading-6 text-slate-500">
               We respect your privacy. Information submitted through this page
               is used to respond to your inquiry and provide customer support.
             </p>
+
             <a
               href="/privacy-policy"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 transition hover:text-blue-300"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-700"
             >
               Read our Privacy Policy <FiArrowUpRight />
             </a>
