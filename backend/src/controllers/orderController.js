@@ -11,7 +11,7 @@ const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"; // Repl
 
 // global variables
 const currency = "USD";
-const deliveryCharge = 20;
+const deliveryCharge = 10;
 
 const placeOrder = async (req, res) => {
     try {
