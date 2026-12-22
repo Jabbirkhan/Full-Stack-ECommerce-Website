@@ -15,6 +15,8 @@ const Verify = () => {
   const canceled = queryParams.get('canceled');
   const orderId = queryParams.get('orderId');
 
+  console.log('Query Parameters:', { success, canceled, orderId });
+
   // 6. Here we verify the payment status by sending a request to backend with orderId and success query parameters, backend will verify the payment status and update the order status in database, and also clear the cart data in user profile if payment is successful
   const verifyPayment = async () => {
     try {
