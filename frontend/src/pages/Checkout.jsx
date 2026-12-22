@@ -5,7 +5,21 @@ import axiosInstance from "../utils/axiosInstance.js";
 
 const Checkout = () => {
 
-    const { products, deliverFee, getCartAmount, currency, navigate, cartData, cartItems, backendUrl, token } = useContext(Context);
+    const { products, deliverFee, getCartAmount, currency, navigate, cartItems } = useContext(Context);
+
+    const cartData = [];
+
+    for (const itemId in cartItems) {
+        for (const size in cartItems[itemId]) {
+            if (cartItems[itemId][size] > 0) {
+                cartData.push({
+                    _id: itemId,
+                    size,
+                    quantity: cartItems[itemId][size],
+                });
+            }
+        }
+    }
 
     const [method, setMethod] = useState('');
     const [formData, setFormData] = useState({
