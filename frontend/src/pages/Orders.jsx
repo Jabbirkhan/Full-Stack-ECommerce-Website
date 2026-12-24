@@ -80,12 +80,9 @@ const Orders = () => {
 
             {order.items.map((item, i) => {
 
-              const product = products.find(
-                (product) =>
-                  String(product._id) === String(item.productId)
-              );
+              // const product = products.find((product) =>String(product._id) === String(item.productId));
 
-              const productImage = product?.images?.[0];
+              // const productImage = product?.images?.[0];
 
               return (
                 <div
@@ -95,7 +92,7 @@ const Orders = () => {
 
                   <img
                     className='w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md border border-slate-200'
-                    src={productImage || '/placeholder.png'}
+                    src={item.image || '/placeholder.png'}
                     alt={item.name}
                   />
 
