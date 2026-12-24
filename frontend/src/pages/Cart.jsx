@@ -72,6 +72,10 @@ const Cart = () => {
     );
   }
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   return (
     <>
 
@@ -119,7 +123,15 @@ const Cart = () => {
       </div>
 
       <div className='max-w-6xl w-full flex mx-auto justify-end px-4 py-5'>
-        <button type='button' disabled={cartData.length === 0} onClick={() => navigate('/checkout')} className='disabled:bg-gray-400 disabled:cursor-not-allowed disabled:hover:bg-gray-500 px-3 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-md max-w-sm w-full text-center'>Check Out</button>
+        <button type='button'
+          disabled={cartData.length === 0}
+          onClick={() => {
+            navigate('/checkout');
+            scrollToTop();
+          }}
+          className='disabled:bg-gray-400 disabled:cursor-not-allowed disabled:hover:bg-gray-500 px-3 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-md max-w-sm w-full text-center'>
+          Check Out
+        </button>
       </div>
 
     </>

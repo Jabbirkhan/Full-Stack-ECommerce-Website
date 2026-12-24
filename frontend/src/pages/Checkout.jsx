@@ -98,6 +98,10 @@ const Checkout = () => {
         }
     }
 
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     return (
         <div className='max-w-6xl w-full mx-auto px-4 py-10'>
             <div className='flex flex-col sm:flex-row gap-5'>
@@ -156,7 +160,7 @@ const Checkout = () => {
                             <input onChange={onChengeHandler} value={formData.city} name="city" className="outline-none border rounded-md px-2 py-2 text-base text-black bg-white focus:ring-2 focus:ring-black" type="text" placeholder="City" required />
                             <input onChange={onChengeHandler} value={formData.street} name="street" className="outline-none border rounded-md px-2 py-2 text-base text-black bg-white focus:ring-2 focus:ring-black" type="text" placeholder="Street" required />
                             <input onChange={onChengeHandler} value={formData.zipCode} name="zipCode" className="outline-none border rounded-md px-2 py-2 text-base text-black bg-white focus:ring-2 focus:ring-black" type="text" placeholder="Zip Code" required />
-                            <button className="w-full my-2 text-lg px-3 py-3 bg-blue-400 hover:bg-blue-500 text-white rounded-md">Order</button>
+                            <button type="submit" onClick={()=> scrollToTop()} className="w-full my-2 text-lg px-3 py-3 bg-blue-400 hover:bg-blue-500 text-white rounded-md">Place Order</button>
                         </form>
                     </div>
                 </div>
