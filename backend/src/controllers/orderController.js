@@ -27,7 +27,7 @@ const placeOrder = async (req, res) => {
     const productData = [];
 
     for (const item of items) {
-      const product = await Product.findById(item.productId);
+      const product = await Product.findById(item._id);
 
       if (!product) {
         return res.status(404).json({
@@ -162,7 +162,7 @@ const placeStripeOrder = async (req, res) => {
 
     const productData = [];
     for (const item of items) {
-      const product = await Product.findById(item.productId);
+      const product = await Product.findById(item._id);
       if (!product) {
         return res
           .status(404)

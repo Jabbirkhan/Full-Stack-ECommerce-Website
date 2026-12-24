@@ -13,7 +13,7 @@ const Checkout = () => {
         for (const size in cartItems[itemId]) {
             if (cartItems[itemId][size] > 0) {
                 cartData.push({
-                    productId: itemId,
+                    _id: itemId,
                     size,
                     quantity: cartItems[itemId][size],
                 });
