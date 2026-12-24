@@ -36,9 +36,9 @@ const ContextProvider = (props) => {
         }
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         verifyUser();
-    },[])
+    }, [])
 
     const getAllProducts = async () => {
         try {
@@ -59,7 +59,7 @@ const ContextProvider = (props) => {
             getAllProducts();
         }
     }, [authState]);
-    
+
     const fetchUserProfile = async () => {
         try {
             const response = await axiosInstance.get(`/api/v1/user/profile`);
@@ -162,16 +162,34 @@ const ContextProvider = (props) => {
         }
     }, [cartItems]);
 
+    // const getCartAmount = () => {
+    //     let totalAmount = 0;
+    //     for (const itemId in cartItems) {
+    //         for (const size in cartItems[itemId]) {
+    //             const item = products.find((product) => product._id === itemId);
+    //             totalAmount += item.price * cartItems[itemId][size];
+    //         }
+    //     }
+    //     return totalAmount;
+    // }
+
     const getCartAmount = () => {
         let totalAmount = 0;
+
         for (const itemId in cartItems) {
+            const item = products.find((product) => product._id === itemId);
+
+            if (!item) continue; // Skip if the product is not found in the products array
+
             for (const size in cartItems[itemId]) {
-                const item = products.find((product) => product._id === itemId);
-                totalAmount += item.price * cartItems[itemId][size];
+                if (cartItems[itemId][size] > 0) {
+                    totalAmount += item.price * cartItems[itemId][size];
+                }
             }
         }
+
         return totalAmount;
-    }
+    };
 
     const updateQuantity = async (itemId, size, quantity) => {
         const cartData = structuredClone(cartItems);
@@ -197,7 +215,7 @@ const ContextProvider = (props) => {
         }
     }
 
-    const value = useMemo(()=>({
+    const value = useMemo(() => ({
         currency, navigate, deliverFee, backendUrl,
         showSearchBar, setShowSearchBar,
         searchInput, setSearchInput,
@@ -207,13 +225,13 @@ const ContextProvider = (props) => {
         authState, setAuthState,
         orders, getUserOrders,
         userProfile, fetchUserProfile, getUserCart, productLoading
-    }),[authState, products, orders, cartItems, userProfile, productLoading]);
+    }), [authState, products, orders, cartItems, userProfile, productLoading]);
 
     return (
         <>
-        <Context.Provider value={value}>
-            {props.children}
-        </Context.Provider>
+            <Context.Provider value={value}>
+                {props.children}
+            </Context.Provider>
         </>
     )
 }
