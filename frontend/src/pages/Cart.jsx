@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 
 const Cart = () => {
 
-  const { products, cartItems, updateQuantity, navigate } = useContext(Context);
+  const { products, cartItems, updateQuantity, navigate, productLoading } = useContext(Context);
 
   // useEffect(() => {
   //   const tempData = [];
@@ -38,6 +38,20 @@ const Cart = () => {
         });
       }
     }
+  }
+
+  if (productLoading) {
+    return (
+      <div className="w-full min-h-screen flex justify-center items-center bg-blue-50">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-500 rounded-full animate-spin"></div>
+
+          <p className="text-slate-600 font-medium">
+            Loading your cart...
+          </p>
+        </div>
+      </div>
+    );
   }
 
   if (cartData.length === 0) {

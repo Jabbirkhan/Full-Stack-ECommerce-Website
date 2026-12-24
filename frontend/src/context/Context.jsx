@@ -20,6 +20,7 @@ const ContextProvider = (props) => {
     const [orders, setOrders] = useState([]);
     const [authState, setAuthState] = useState('checking');
     const [userProfile, setUserProfile] = useState({});
+    const [productLoading, setProductLoading] = useState(false);
 
     const verifyUser = async () => {
         try {
@@ -41,12 +42,15 @@ const ContextProvider = (props) => {
 
     const getAllProducts = async () => {
         try {
+            setProductLoading(true);
             const response = await axiosInstance.get(`/api/v1/user/products`);
             if (response.data.success) {
                 setProducts(response.data.newProducts);
             }
         } catch (error) {
             toast.error(error.response?.data?.message);
+        } finally {
+            setProductLoading(false);
         }
     }
 
@@ -202,8 +206,8 @@ const ContextProvider = (props) => {
         products, setProducts,
         authState, setAuthState,
         orders, getUserOrders,
-        userProfile, fetchUserProfile, getUserCart
-    }),[authState, products, orders, cartItems, userProfile]);
+        userProfile, fetchUserProfile, getUserCart, productLoading
+    }),[authState, products, orders, cartItems, userProfile, productLoading]);
 
     return (
         <>

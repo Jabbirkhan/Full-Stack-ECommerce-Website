@@ -189,7 +189,7 @@ const placeStripeOrder = async (req, res) => {
 
         const session = await createStripeSession(order);
 
-        return res.status(200).json({ success: true, session_url: session.url });
+        return res.status(200).json({ success: true, message: "Order placed successfully", session_url: session.url });
     } catch (error) {
         if (error.code === 11000 && idempotencyKey) {
             const userId = req.user._id;

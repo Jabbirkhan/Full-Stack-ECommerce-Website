@@ -84,6 +84,7 @@ const Checkout = () => {
                 const response = await axiosInstance.post(`/api/v1/user/placestripeorder`, { ...orderData, idempotencyKey });
                 if (response.data.success) {
                     // window.location.href = response.data.session_url;
+                    toast.success(response.data.message);
                     const { session_url } = response.data;
                     window.location.replace(session_url);
                     sessionStorage.removeItem("stripeCheckoutKey");
