@@ -39,6 +39,7 @@ const placeOrder = async (req, res) => {
       productData.push({
         productId: product._id,
         name: product.name,
+        image: product.images?.[0] || "",
         size: item.size,
         quantity: Number(item.quantity),
         price: product.price,
@@ -186,6 +187,7 @@ const placeStripeOrder = async (req, res) => {
       productData.push({
         productId: product._id,
         name: product.name,
+        image: product.images?.[0] || "",
         size: item.size,
         quantity,
         price,
