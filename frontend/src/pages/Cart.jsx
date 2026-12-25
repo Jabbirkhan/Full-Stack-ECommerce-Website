@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 
 const Cart = () => {
 
-  const { products, cartItems, updateQuantity, navigate, productLoading } = useContext(Context);
+  const { products, cartItems, updateQuantity, navigate, productLoading, getUserCart } = useContext(Context);
 
   // useEffect(() => {
   //   const tempData = [];
@@ -71,6 +71,11 @@ const Cart = () => {
       </div>
     );
   }
+
+  // we fetch the latest cart data from the server
+  useEffect(() => {
+    getUserCart();
+  },[]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
