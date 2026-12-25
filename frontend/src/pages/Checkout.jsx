@@ -5,7 +5,7 @@ import axiosInstance from "../utils/axiosInstance.js";
 
 const Checkout = () => {
 
-    const { products, deliverFee, getCartAmount, currency, navigate, cartItems } = useContext(Context);
+    const { products, deliverFee, getCartAmount, currency, navigate, cartItems, setCartItems } = useContext(Context);
 
     const cartData = [];
 
@@ -72,6 +72,7 @@ const Checkout = () => {
                 const response = await axiosInstance.post(`/api/v1/user/placeorder`, orderData);
                 if (response.data.success) {
                     toast.success(response.data.message);
+                    setCartItems({});
                     navigate('/orders');
                 }
             }
