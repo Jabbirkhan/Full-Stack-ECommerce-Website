@@ -4,6 +4,8 @@ import jwt from "jsonwebtoken";
 import validator from "validator";
 import transporter from "../config/nodeMailer.js";
 
+const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+
 const accessToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '1d' });
 }
@@ -98,7 +100,7 @@ const handleGoogleCallback = async (req, res) => {
     const profile = req.user;
     try {
         if (!profile) {
-            return redirect('http://localhost:5173/login');
+            return redirect(`${frontendUrl}/login`);
         }
 
         const name = profile.displayName;
@@ -146,7 +148,7 @@ const handleGoogleCallback = async (req, res) => {
         }
 
         res.cookie("eCommerceUserToken", eCommerceUserToken, options);
-        return res.redirect('http://localhost:5173/');
+        return res.redirect(`${frontendUrl}/`);
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
     }
@@ -156,7 +158,7 @@ const handleGithubCallback = async (req, res) => {
     const profile = req.user;
     try {
         if(!profile){
-            return redirect('http://localhost:5173/login');
+            return redirect(`${frontendUrl}/login`);
         }
 
         const name = profile.username;
@@ -202,7 +204,7 @@ const handleGithubCallback = async (req, res) => {
         }
 
         res.cookie("eCommerceUserToken", eCommerceUserToken, options);
-        return res.redirect('http://localhost:5173/');
+        return res.redirect(`${frontendUrl}/`);
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
     }
