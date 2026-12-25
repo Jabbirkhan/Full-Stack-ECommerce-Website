@@ -10,6 +10,11 @@ const Cart = () => {
 
   const { products, cartItems, updateQuantity, navigate, productLoading, getUserCart } = useContext(Context);
 
+   // we fetch the latest cart data from the server
+  useEffect(() => {
+    getUserCart();
+  },[]);
+
   // useEffect(() => {
   //   const tempData = [];
   //   for (const itemId in cartItems) {
@@ -71,11 +76,6 @@ const Cart = () => {
       </div>
     );
   }
-
-  // we fetch the latest cart data from the server
-  useEffect(() => {
-    getUserCart();
-  },[]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

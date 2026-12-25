@@ -225,7 +225,6 @@ const ContextProvider = (props) => {
         authState, setAuthState,
         orders, getUserOrders,
         userProfile, fetchUserProfile, getUserCart, productLoading,
-        getUserCart,
     }), [authState, products, orders, cartItems, userProfile, productLoading]);
 
     return (
