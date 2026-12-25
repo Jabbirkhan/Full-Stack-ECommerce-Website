@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema({
         default:null,
         trim:true,
         unique:true,
+        lowercase:true,
         index:true
     },
     password:{

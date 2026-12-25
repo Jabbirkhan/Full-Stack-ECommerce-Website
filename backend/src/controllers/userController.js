@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import validator from "validator";
 import transporter from "../config/nodeMailer.js";
+import oAuthHandler from "../utils/oauthHandler.js";
 
 const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 
@@ -108,30 +109,13 @@ const handleGoogleCallback = async (req, res) => {
         const providerId = profile.id;
         const avatar = profile.photos[0].value || null;
 
-        let user;
-        user = await User.findOne({provider:"google", providerId});
-        
-        if(!user && email){
-            user = await User.findOne({email});
-            if(user){
-                user.provider = "google";
-                user.providerId = providerId;
-                user.avatar = avatar;
-                await user.save();
-            }
-        } else {
-            user = await User.create({
-                name,
-                email,
-                password: null,
-                provider: "google",
-                providerId,
-                avatar,
-                cartData: {},
-            });
-        }
-
-        await user.save();
+        const user = await oAuthHandler({
+          provider: "google",
+          providerId,
+          name,
+          email,
+          avatar,
+        });
 
         const eCommerceUserToken = accessToken(user._id);
         if(!eCommerceUserToken){
@@ -166,30 +150,13 @@ const handleGithubCallback = async (req, res) => {
         const email = profile._json?.email || null;
         const avatar = profile.photos?.[0]?.value || profile._json?.avatar_url;
 
-        let user;
-        user = await User.findOne({provider:"github", providerId});
-        
-        if(!user && email){
-            user = await User.findOne({email});
-            if(user){
-                user.provider = "github";
-                user.providerId = providerId;
-                user.avatar = avatar;
-                await user.save();
-            }
-        } else {
-            user = await User.create({
-                name,
-                email,
-                password: null,
-                provider: "github",
-                providerId,
-                avatar,
-                cartData: {},   
-            });
-        }
-
-        await user.save();
+        const user = await oAuthHandler({
+          provider: "github",
+          providerId,
+          name,
+          email,
+          avatar,
+        });
 
         const eCommerceUserToken = accessToken(user._id);
         if(!eCommerceUserToken){
