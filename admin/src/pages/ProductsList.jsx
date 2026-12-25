@@ -27,7 +27,7 @@ const ProductsList = () => {
       setLoader(true);
       const response = await axiosInstance.delete(`/api/v1/admin/deleteproduct/${productId}`);
       if (response.data.success) {
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Product deleted successfully");
         // Optionally, you can refresh the project list or remove the deleted project from the state
         setProducts(prev => prev.filter(product => product._id !== productId));
         setAllProducts(prev => prev.filter(product => product._id !== productId));
@@ -45,6 +45,7 @@ const ProductsList = () => {
       const response = await axiosInstance.get(`/api/v1/admin/products?page=${page}&limit=6`);
       if (response.data.success) {
         setProducts(response.data.products);
+        setAllProducts(response.data.newProducts);
         setTotalProducts(response.data.totalProducts);
         setTotalPages(response.data.totalPages);
         setPage(response.data.currentPage);
@@ -65,7 +66,7 @@ const ProductsList = () => {
       );
       if (response.data.success) {
         getAllProducts(page);
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Product availability updated successfully");
       }
     } catch (error) {
       toast.error(error.response?.data?.message);

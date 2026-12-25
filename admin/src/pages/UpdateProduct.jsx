@@ -74,7 +74,7 @@ const UpdateProduct = () => {
 
             const response = await axiosInstance.patch(`/api/v1/admin/updateproduct/${id}`, formData);
             if (response.data.success) {
-                toast.success(response.data.message);
+                toast.success(response.data.message || "Product updated successfully");
                 setAllProducts((prev) =>
                     prev.map((p) => p._id === response.data.product._id ? response.data.product : p)
                 )
