@@ -13,9 +13,9 @@ const uploadProduct = async (req, res) => {
 
         if (sizes) {
             try {
-                sizes = JSON.parse(sizes);
+                sizes = JSON.parse(sizes); // we parse it if the sizes are array in string format
             } catch (error) {
-                sizes = sizes.split(',').map(size => size.trim());
+                sizes = sizes.split(',').map(size => size.trim()); // if the sizes are in string format then we split it by comma and trim the spaces
             }
         }
 

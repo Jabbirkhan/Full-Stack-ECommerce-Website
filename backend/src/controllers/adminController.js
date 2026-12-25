@@ -71,8 +71,8 @@ const adminLogin = async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: true,
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000,
     }
 
@@ -97,8 +97,8 @@ const adminLogout = async (req, res) => {
   try {
     res.clearCookie('eCommerceAdminToken', {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: true,
+      sameSite: "none",
     });
     return res.status(200).json({ success: true, message: "Admin logout successfully" });
   } catch (error) {
