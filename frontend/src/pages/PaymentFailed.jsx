@@ -33,7 +33,7 @@ const PaymentFailed = () => {
         </h1>
 
         <p className='mx-auto max-w-sm text-sm leading-6 text-slate-500 sm:text-base'>
-          We couldn't complete your payment. Don't worry, your order hasn't been confirmed. You can try again or choose another payment method.
+          We couldn't complete your payment. However, your order has been confirmed. But your payment is pending.
         </p>
 
         {/* Error Information */}
