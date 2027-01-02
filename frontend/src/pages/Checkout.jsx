@@ -139,19 +139,75 @@ const Checkout = () => {
                             <p className='text-base'>{currency}{getCartAmount() === 0 ? 0 : getCartAmount() + deliverFee}</p>
                         </div>
                     </div>
-                    <div className="max-w-sm w-full flex flex-col justify-start items-start mt-4 gap-3">
-                        <h2 className="text-lg font-[600] mb-2">Payment Method</h2>
-                        <div className="flex justify-between items-center gap-2">
-                            <div onClick={() => setMethod('cod')} className='flex items-center gap-3 border p-2 px-3 cursor-pointer'>
-                                <input type="checkbox" required />
-                                <p className='text-sm text-gray-500 font-medium mx-4'>CASH ON DELIVERY</p>
-                            </div>
-                            <div onClick={() => setMethod('stripe')} className='flex items-center gap-3 border p-2 px-3 cursor-pointer'>
-                                <input type="checkbox" required />
-                                <p className='text-sm text-gray-500 font-medium mx-4'>Stripe</p>
-                            </div>
+
+                    <div className="max-w-sm w-full flex flex-col items-start mt-4 gap-3">
+                        <h2 className="text-lg font-semibold mb-2">
+                            Payment Method
+                        </h2>
+
+                        <div className="flex flex-col items-start gap-3 w-full">
+
+                            {/* Cash on Delivery */}
+                            <label
+                                className={`flex items-center gap-4 w-full border-2 rounded-xl p-4 cursor-pointer transition-all duration-300
+                ${method === 'cod'
+                                        ? 'border-indigo-500 bg-indigo-50 shadow-sm'
+                                        : 'border-gray-300 hover:border-indigo-400 hover:bg-gray-50'
+                                    }`}
+                            >
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="cod"
+                                    checked={method === 'cod'}
+                                    onChange={() => setMethod('cod')}
+                                    className="w-5 h-5 accent-indigo-600 cursor-pointer"
+                                    required
+                                />
+
+                                <div className="flex flex-col">
+                                    <p className="text-base font-semibold text-gray-800">
+                                        Cash on Delivery
+                                    </p>
+
+                                    <p className="text-xs text-gray-500">
+                                        Pay when your order is delivered
+                                    </p>
+                                </div>
+                            </label>
+
+                            {/* Stripe */}
+                            <label
+                                className={`flex items-center gap-4 w-full border-2 rounded-xl p-4 cursor-pointer transition-all duration-300
+                ${method === 'stripe'
+                                        ? 'border-indigo-500 bg-indigo-50 shadow-sm'
+                                        : 'border-gray-300 hover:border-indigo-400 hover:bg-gray-50'
+                                    }`}
+                            >
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="stripe"
+                                    checked={method === 'stripe'}
+                                    onChange={() => setMethod('stripe')}
+                                    className="w-5 h-5 accent-indigo-600 cursor-pointer"
+                                    required
+                                />
+
+                                <div className="flex flex-col">
+                                    <p className="text-base font-semibold text-gray-800">
+                                        Stripe
+                                    </p>
+
+                                    <p className="text-xs text-gray-500">
+                                        Pay securely using your credit or debit card
+                                    </p>
+                                </div>
+                            </label>
+
                         </div>
                     </div>
+
                     <div className="max-w-sm w-full p-2 bg-gray-200 mt-4 rounded-md">
                         <h2 className="text-lg font-[600] mb-2">Shiping Address</h2>
                         <form onSubmit={onSubmitHandler} className="flex flex-col gap-3 w-full">
@@ -161,7 +217,7 @@ const Checkout = () => {
                             <input onChange={onChengeHandler} value={formData.city} name="city" className="outline-none border rounded-md px-2 py-2 text-base text-black bg-white focus:ring-2 focus:ring-black" type="text" placeholder="City" required />
                             <input onChange={onChengeHandler} value={formData.street} name="street" className="outline-none border rounded-md px-2 py-2 text-base text-black bg-white focus:ring-2 focus:ring-black" type="text" placeholder="Street" required />
                             <input onChange={onChengeHandler} value={formData.zipCode} name="zipCode" className="outline-none border rounded-md px-2 py-2 text-base text-black bg-white focus:ring-2 focus:ring-black" type="text" placeholder="Zip Code" required />
-                            <button type="submit" onClick={()=> scrollToTop()} className="w-full my-2 text-lg px-3 py-3 bg-blue-400 hover:bg-blue-500 text-white rounded-md">Place Order</button>
+                            <button type="submit" onClick={() => scrollToTop()} className="w-full my-2 text-lg px-3 py-3 bg-blue-400 hover:bg-blue-500 text-white rounded-md">Place Order</button>
                         </form>
                     </div>
                 </div>
